@@ -1,0 +1,11 @@
+"""
+CASTEP {Typ} Keywords
+"""
+from collections import defaultdict
+
+from pygments.lexer import words
+
+{typ} = {kw}
+
+# Map words to REs
+{typ} = defaultdict(lambda: "(?!.*)", **{{key: words(val, prefix=r"\b", suffix=r"\b").get() for key, val in {typ}.items()}})

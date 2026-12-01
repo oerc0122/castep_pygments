@@ -5,15 +5,21 @@ build-backend = "hatchling.build"
 [project]
 name = "castep_pygments"
 description = "Syntax highlighting for CASTEP inputs"
-version = "0.1"
+version = "0.2"
 dependencies = [
-   "pygments"
+   "pygments",
 ]
 authors = [{name = "Jacob Wilkins", email = "jacob.wilkins@stfc.ac.uk"}]
-requires-python = ">= 3.6"
+requires-python = ">= 3.11"
 readme = "README.md"
 keywords = ["castep", "dft", "parser", "pygments"]
 license = {text = "MIT"}
+
+[dependency-groups]
+dev = ["pyyaml"]
+
+[project.optional-dependencies]
+
 
 [project.entry-points."pygments.lexers"]
 castep_param = 'castep_pygments.castep_lexer:ParamFileLexer'
